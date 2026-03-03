@@ -1,0 +1,48 @@
+<!-- telemetry.html -->
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge AI ҰҰА – Телеметрия</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Edge AI: TensorFlow.js ҰҰА Интеллектуалды Басқару</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Басты бет</a></li>
+                <li><a href="about.html">Жоба туралы</a></li>
+                <li><a href="model.html">Нейрондық модель</a></li>
+                <li><a href="simulation.html">Симуляция</a></li>
+                <li><a href="telemetry.html" class="active">Телеметрия</a></li>
+                <li><a href="results.html">Нәтижелер</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Нақты уақыттағы телеметрия (Мок)</h2>
+            <table>
+                <tr><th>Параметр</th><th>Мәні</th></tr>
+                <tr><td>Ендік</td><td id="lat">--°</td></tr>
+                <tr><td>Бойлық</td><td id="lon">--°</td></tr>
+                <tr><td>Биіктік</td><td id="alt">-- м</td></tr>
+                <tr><td>Жылдамдық</td><td id="speed">-- м/с</td></tr>
+                <tr><td>Бағыт</td><td id="heading">--°</td></tr>
+                <tr><td>Батарея</td><td id="battery">--%</td></tr>
+            </table>
+            <button onclick="updateTelemetryMock()">Жаңарту</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Edge AI ҰҰА Жобасы • 2026 • Алматы</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

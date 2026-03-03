@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge AI ҰҰА – Нейрондық модель</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm"></script>
+</head>
+<body>
+    <header>
+        <h1>Edge AI: TensorFlow.js ҰҰА Интеллектуалды Басқару</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Басты бет</a></li>
+                <li><a href="about.html">Жоба туралы</a></li>
+                <li><a href="model.html" class="active">Нейрондық модель</a></li>
+                <li><a href="simulation.html">Симуляция</a></li>
+                <li><a href="telemetry.html">Телеметрия</a></li>
+                <li><a href="results.html">Нәтижелер</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h2>Edge AI не үшін маңызды және қайда қолданылады?</h2>
+            <p>Жобаның негізгі мақсаты — нейрондық желіні браузерде (Edge AI) қолдану арқылы ҰҰА-ны интеллектуалды басқаруды жүзеге асыру. Edge AI — бұл AI модельдерін бұлтқа (cloud) жібермей, тікелей құрылғыда (браузерде немесе микроконтроллерде) өңдеу технологиясы. Бұл ҰҰА үшін өте маңызды, өйткені:</p>
+            
+            <ul class="benefits-list">
+                <li><strong>Нақты уақыттағы шешім қабылдау (real-time)</strong> — деректерді жіберу кешігуінсіз (latency 0-10 мс), жел әсерін компенсациялау, кедергіден қашу, траектория түзету.</li>
+                <li><strong>Оффлайн жұмыс</strong> — интернет болмаса да (қашықтағы аймақтар, Алматы маңындағы су айдындары, таулы жерлер) ҰҰА автономды түрде жұмыс істей алады.</li>
+                <li><strong>Қауіпсіздік және құпиялылық</strong> — деректер бұлтқа жіберілмейді, сондықтан ұрлану қаупі төмен.</li>
+                <li><strong>Энергия үнемдеу және жылдамдық</strong> — аз қуат жұмсайтын құрылғыларда (embedded) жұмыс істеуге оңтайлы.</li>
+            </ul>
+
+            <h3>Edge AI ҰҰА-да қай салаларда қолданылады?</h3>
+            <div class="applications-grid">
+                <div class="app-card">
+                    <h4>Автономды навигация</h4>
+                    <p>Кедергілерді анықтау, траекторияны өз бетінше өзгерту, GPS болмаса да ұшу.</p>
+                </div>
+                <div class="app-card">
+                    <h4>Ауыл шаруашылығы (Precision Agriculture)</h4>
+                    <p>Егінді бақылау, зиянкестерді анықтау, суаруды оңтайландыру — барлығы дронда өңделеді.</p>
+                </div>
+                <div class="app-card">
+                    <h4>Іздеу-құтқару (Search & Rescue)</h4>
+                    <p>Адамдарды, жылу көздерін жылдам анықтау және қауіпті аймақтарда автономды ұшу.</p>
+                </div>
+                <div class="app-card">
+                    <h4>Инфраструктура инспекциясы</h4>
+                    <p>Электр желілері, құбырлар, көпірлерді нақты уақытта тексеру және ақауларды анықтау.</p>
+                </div>
+                <div class="app-card">
+                    <h4>Қорғаныс және мониторинг</h4>
+                    <p>Шекараны күзету, күдікті объектілерді бақылау — интернетсіз де жұмыс.</p>
+                </div>
+                <div class="app-card">
+                    <h4>Экология және су айдындары</h4>
+                    <p>Алматы маңындағы көлдерді, өзендерді мониторингтеу, ластануды анықтау.</p>
+                </div>
+            </div>
+
+            <p class="conclusion">Біздің жобада TensorFlow.js арқылы осының бәрін браузерде көрсетеміз — бұл Edge AI-дың нақты демонстрациясы. Нақты ҰҰА-да қолдану үшін модельді embedded жүйелерге (мысалы, Raspberry Pi + Coral TPU) көшіруге болады.</p>
+        </section>
+
+        <section>
+            <h2>Оңтайландырылған Нейрондық Желі Архитектурасы</h2>
+            <p>Модель браузерде жылдам жұмыс істеу үшін оңтайландырылған: LSTM 32 бірлікке қысқартылды, тығыз шарлар азайтылды, WASM backend (10-30× жылдамдық), warmup және async өңдеу қолданылды.</p>
+            <pre>
+Кіріс [5, 3] → LSTM(32)
+→ Тығыз(64, relu) → Dropout(0.2)
+→ Тығыз(32, relu)
+→ Тығыз(2, linear)
+            </pre>
+            <p>Кірістер: жылдамдық, бағыт, биіктік (соңғы 5 күй)<br>Шығыстар: Δx, Δy (келесі позиция өзгерістері)</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Edge AI ҰҰА Жобасы • 2026 • Алматы</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

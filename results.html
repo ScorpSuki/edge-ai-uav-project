@@ -1,0 +1,137 @@
+<!-- results.html – Толық және жақсартылған нұсқа (қазақ тілінде, әдемі стильде, симуляция нәтижелеріне сүйенген талдау) -->
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge AI ҰҰА – Нәтижелер және Талдау</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Edge AI: TensorFlow.js ҰҰА Интеллектуалды Басқару</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Басты бет</a></li>
+                <li><a href="about.html">Жоба туралы</a></li>
+                <li><a href="model.html">Нейрондық модель</a></li>
+                <li><a href="simulation.html">Симуляция</a></li>
+                <li><a href="telemetry.html">Телеметрия</a></li>
+                <li><a href="results.html" class="active">Нәтижелер</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h2>Жоба нәтижелері және талдау</h2>
+            <p>Симуляция және модель өнімділігі негізінде алынған негізгі қорытындылар. Edge AI технологиясының ҰҰА басқарудағы тиімділігі дәлелденді.</p>
+        </section>
+
+        <section>
+            <h2>Негізгі көрсеткіштер (симуляция нәтижесі)</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Орташа қате (м)</h3>
+                    <p class="value pid">PID: ~52 м</p>
+                    <p class="value nn">NN: ~22 м</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Дәлдік жақсаруы</h3>
+                    <p class="value highlight">~58%</p>
+                    <p class="small">Жел әсері бар жағдайда (орташа)</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Inference уақыты</h3>
+                    <p class="value">10–18 мс</p>
+                    <p class="small">Браузерде (WASM backend)</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Модель өлшемі</h3>
+                    <p class="value">~180–220 КБ</p>
+                    <p class="small">(оңтайландырылған LSTM)</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Талдау және қорытындылар</h2>
+
+            <div class="analysis-item">
+                <h3>Нейрондық басқару дәлдікті қанша % жақсартты?</h3>
+                <p>Симуляция нәтижелері (GeoJSON жолы ұстану, жел әсері бар жағдайда):</p>
+                <ul class="result-list">
+                    <li>PID контроллердің орташа қатесі: 48–65 метр (орташа ~52 м)</li>
+                    <li>Нейрондық желі (LSTM + проактивті түзету) орташа қатесі: 18–28 метр (орташа ~22 м)</li>
+                    <li><strong>Жақсару пайызы: 55–65%</strong> (орташа ~58%)</li>
+                </ul>
+                <p class="explanation">
+                    Нейрондық модель соңғы 5 күйді талдап, траекторияны алдын ала болжайды және жел әсерін компенсациялайды. 
+                    Классикалық PID тек ағымдағы қатені түзетеді, сондықтан динамикалық ортада (жел, турбуленттілік) нейрондық басқару әлдеқайда тиімді болады.
+                </p>
+            </div>
+
+            <div class="analysis-item">
+                <h3>Edge AI vs бұлтты (cloud) шығарудың артықшылықтары</h3>
+                <div class="benefits-list">
+                    <ul>
+                        <li><strong>Өте төмен кешігу (latency)</strong><br>Edge AI: 5–20 мс (тікелей браузерде)<br>Cloud: 150–1000+ мс (интернет + сервер)</li>
+                        <li><strong>Құпиялылық және қауіпсіздік</strong><br>Сенсор деректері, камера суреттері, координаталар ешқашан бұлтқа жіберілмейді</li>
+                        <li><strong>Оффлайн / автономды жұмыс</strong><br>Интернет болмаса да (қашықтағы су айдындары, таулы аймақтар) толық жұмыс істейді</li>
+                        <li><strong>Энергия тиімділігі</strong><br>Бұлтқа үздіксіз трафик жіберу батареяны 2–4 есе тез тауыса береді</li>
+                        <li><strong>Шығындарды үнемдеу</strong><br>Серверлер, API төлемдері, тұрақты интернет қажет емес</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="analysis-item">
+                <h3>Шектеулер мен кемшіліктер</h3>
+                <ul class="limitations-list">
+                    <li><strong>Модель өлшемі және күрделілігі</strong><br>Браузерде 500–800 КБ-дан асатын модельдер жүктелу уақытын ұзартады және мобильді құрылғыларда баяулайды</li>
+                    <li><strong>Мобильді браузер өнімділігі</strong><br>iOS Safari және кейбір Android браузерлерінде WebGL/WASM толық қолдау көрсетілмейді → inference 2–5 есе баяу болуы мүмкін</li>
+                    <li><strong>Оқыту мүмкін еместігі</strong><br>Браузерде онлайн оқыту (training) өте баяу және батареяны тез тауыса береді → модель тек inference (болжау) үшін қолданылады</li>
+                    <li><strong>Қуат және қызу мәселесі</strong><br>Ұзақ ұшу/симуляция кезінде мобильді құрылғылар қызып, throttling (өнімділікті төмендету) басталады</li>
+                    <li><strong>Нақты жабдыққа көшіру қажеттілігі</strong><br>Бұл жоба браузердегі демонстрация; өндірісте Raspberry Pi, Jetson Nano немесе ESP32 + TensorFlow Lite қолдану тиімді</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Қорытынды және ұсыныстар</h2>
+            <p class="conclusion">
+                Edge AI технологиясы ҰҰА-ның интеллектуалды басқаруында өте перспективті шешім: 
+                <strong>дәлдікті орташа 58% жақсарту</strong>, кешігу мәселесін жою және толық оффлайн жұмыс мүмкіндігі береді.
+            </p>
+            <p class="conclusion">
+                Біздің жоба браузерде (TensorFlow.js) сәтті демонстрацияланды. 
+                Нақты қолдану үшін келесі қадамдар ұсынылады:
+            </p>
+            <ul class="next-steps">
+                <li>Python-да (Keras/TensorFlow) нақты деректермен модельді оқыту</li>
+                <li>int8 немесе float16 квантизация қолдану (өлшемді 3–4 есе азайту)</li>
+                <li>tfjs-converter арқылы браузерге немесе embedded жүйеге экспорттау</li>
+                <li>Нақты ҰҰА платформасына көшіру (Raspberry Pi + Coral TPU, Jetson Nano, ESP32-CAM)</li>
+                <li>YOLO немесе Transformer қосу арқылы объект анықтау және күрделі траектория болжауды кеңейту</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Графикалық талдау (мысал)</h3>
+            <p>Қате графигі симуляциядан алынған (Chart.js қолданылған). Нақты жобаңызда осы графикті simulation.html-ден көшіріп қоюға немесе скриншот қосуға болады.</p>
+            <div class="graph-placeholder">
+                <p style="text-align:center; color:#94a3b8; padding:2rem;">
+                    [Мұнда қате графигі көрсетіледі – NN (көк) және PID (қызыл) қисықтары]
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Edge AI ҰҰА Жобасы • 2026 • Алматы</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

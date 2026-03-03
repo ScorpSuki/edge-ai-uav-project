@@ -1,0 +1,54 @@
+<!-- simulation.html -->
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge AI ҰҰА – Симуляция</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+</head>
+<body>
+    <header>
+        <h1>Edge AI: TensorFlow.js ҰҰА Интеллектуалды Басқару</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Басты бет</a></li>
+                <li><a href="about.html">Жоба туралы</a></li>
+                <li><a href="model.html">Нейрондық модель</a></li>
+                <li><a href="simulation.html" class="active">Симуляция</a></li>
+                <li><a href="telemetry.html">Телеметрия</a></li>
+                <li><a href="results.html">Нәтижелер</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>ҰҰА Траектория Симуляциясы</h2>
+            <p>"Іске қосу" түймесін басу арқылы нейрондық басқарылатын қозғалысты көріңіз (жақсартылған логика: нейрондық модель қолданылады, жел әсері қосылды, траектория сызылады).</p>
+            <button onclick="startSimulation()">Іске қосу</button>
+            <button onclick="stopSimulation()">Тоқтату</button>
+            <button onclick="resetSimulation()">Қайта орнату</button>
+        </section>
+
+        <section id="map-container">
+            <div id="map" style="height:500px;"></div>
+        </section>
+
+        <section id="status">
+            <h3>Күй</h3>
+            <pre id="sim-log">Күтуде...</pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>Edge AI ҰҰА Жобасы • 2026 • Алматы</p>
+    </footer>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

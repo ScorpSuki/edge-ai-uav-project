@@ -1,0 +1,56 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge AI ҰҰА Басқару – Басты бет</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+</head>
+<body>
+    <header>
+        <h1>Edge AI: TensorFlow.js ҰҰА Интеллектуалды Басқару</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Басты бет</a></li>
+                <li><a href="about.html">Жоба туралы</a></li>
+                <li><a href="model.html">Нейрондық модель</a></li>
+                <li><a href="simulation.html">Симуляция</a></li>
+                <li><a href="telemetry.html">Телеметрия</a></li>
+                <li><a href="results.html">Нәтижелер</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>TensorFlow.js көмегімен браузердегі ҰҰА-ның нақты уақыттағы басқаруы</h2>
+            <p>ҰҰА (Ұшқышсыз ұшу аппараты) және ДЗЗ (дистанциялық зондтау) деректері негізіндегі интеллектуалды басқару жүйесінің Edge AI демонстрациясы.</p>
+            <button onclick="location.href='simulation.html'">Симуляцияны іске қосу →</button>
+        </section>
+
+        <section id="map-container">
+            <h3>Алматы аймағы – Спутниктік көрініс</h3>
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Edge AI ҰҰА Жобасы • 2026 • Алматы</p>
+    </footer>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        var map = L.map('map').setView([43.2389, 76.8897], 11);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+        }).addTo(map);
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
